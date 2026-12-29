@@ -38,12 +38,15 @@ For a repository hosted on GitLab:
 plugins:
   - git-committers:
       gitlab_repository: 12345678
-      token: !ENV ["CI_JOB_TOKEN"]
+      token: !ENV ["MKDOCS_GIT_COMMITTERS_APIKEY"]
 ```
 
 For a repository hosted on GitLab, you need to provide a token so that the
 plugin can access the GitLab API. If the token is not set in `mkdocs.yml` it
 will be read from the `MKDOCS_GIT_COMMITTERS_APIKEY` environment variable.
+GitLab's `CI_JOB_TOKEN` cannot call the repository commits API used by this
+plugin; use a project access token scoped to `read_api` (or a personal access
+token) instead.
 
 For a repository hosted on GitHub, you can provide a token to increase the rate
 limit and go beyond the default 60 requests per hour per IP address. The plugin
